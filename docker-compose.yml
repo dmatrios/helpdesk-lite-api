@@ -1,0 +1,22 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: helpdesk_lite_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: helpdesk_lite
+      MYSQL_USER: helpdesk
+      MYSQL_PASSWORD: helpdesk_pwd
+      MYSQL_ROOT_PASSWORD: root_pwd
+    ports:
+      - "3307:3306"
+    volumes:
+      - helpdesk_lite_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  helpdesk_lite_mysql_data:
